@@ -1,6 +1,8 @@
-# Intern TDD Exercise
+# Test Instructions
 
-A small TypeScript + Express project to practice Test-Driven Development. Your goal is to **make all tests pass** by implementing the missing behavior.
+**The test:** Get the application to run and fix the code so that all tests pass.
+
+---
 
 ## Setup
 
@@ -8,17 +10,17 @@ A small TypeScript + Express project to practice Test-Driven Development. Your g
 npm install
 ```
 
-## Run the tests
+## Run the test
 
 ```bash
 npm run intern:test
 ```
 
-You should see failing tests at first. Implement the code described below until every test passes.
+The test is passing when every line in the output shows a green ✓ and the final line is **Passed**. Until then, fix the code and run `npm run intern:test` again.
 
 ---
 
-## What to implement
+## What to fix
 
 ### 1. GET /api/ping (Express endpoint)
 
@@ -57,5 +59,3 @@ Implement `formatGreeting(name: string): string` so that:
 - Run `npm run intern:test` often to see which tests pass or fail.
 - Read the test files in `src/__tests__/` for the exact expectations.
 - You can run the server with `npm run build` then `npm start` to try the ping endpoint manually (e.g. `curl http://localhost:3000/api/ping`).
-
-Good luck!
