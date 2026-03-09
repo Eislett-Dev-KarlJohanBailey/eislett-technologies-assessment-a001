@@ -14,4 +14,9 @@ describe('formatGreeting', () => {
     expect(formatGreeting('   ')).toBe('Hello, World!');
     expect(formatGreeting('\t')).toBe('Hello, World!');
   });
+
+  it('trims leading and trailing whitespace from name before greeting', () => {
+    expect(formatGreeting('  Alice  ')).toBe('Hello, Alice!');
+    expect(formatGreeting('\n Bob \n')).toBe('Hello, Bob!');
+  });
 });

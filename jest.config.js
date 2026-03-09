@@ -6,5 +6,6 @@ module.exports = {
   testMatch: ['**/__tests__/**/*.test.ts'],
   collectCoverageFrom: ['src/**/*.ts', '!src/**/*.test.ts', '!src/__tests__/**'],
   moduleFileExtensions: ['ts', 'js', 'json'],
-  verbose: true,
+  verbose: false,
+  reporters: ['<rootDir>/jest-minimal-reporter.js'],
 };

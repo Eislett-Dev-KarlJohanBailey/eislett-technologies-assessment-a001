@@ -22,4 +22,18 @@ describe('GET /api/ping', () => {
     const date = new Date(ts);
     expect(date.toISOString()).toBe(ts);
   });
+
+  it('uses the current time for timestamp (not a hardcoded value)', async () => {
+    const before = Date.now();
+    const res = await request(app).get('/api/ping');
+    const after = Date.now();
+    const ts = new Date(res.body.timestamp).getTime();
+    expect(ts).toBeGreaterThanOrEqual(before - 1000);
+    expect(ts).toBeLessThanOrEqual(after + 1000);
+  });
+
+  it('allows all origins (CORS Access-Control-Allow-Origin: *)', async () => {
+    const res = await request(app).get('/api/ping');
+    expect(res.headers['access-control-allow-origin']).toBe('*');
+  });
 });

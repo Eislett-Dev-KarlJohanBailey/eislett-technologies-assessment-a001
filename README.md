@@ -33,6 +33,8 @@ Implement the `GET /api/ping` handler so that it:
 
 The route is already mounted at `/api` in `src/app.ts`, so the full URL is `GET /api/ping`.
 
+**CORS:** The app must allow all origins. Every response (including from this endpoint) must include the header `Access-Control-Allow-Origin: *`. Add the `cors` middleware in `src/app.ts` and configure it so that the response allows all origins (`*`).
+
 ---
 
 ### 2. formatGreeting (unit function)
@@ -45,6 +47,8 @@ Implement `formatGreeting(name: string): string` so that:
   Example: `formatGreeting("Alice")` → `"Hello, Alice!"`
 - For an empty string or a string that is only whitespace, return `"Hello, World!"`  
   Examples: `formatGreeting("")` → `"Hello, World!"`, `formatGreeting("   ")` → `"Hello, World!"`
+- The **name must be trimmed** before use: leading and trailing whitespace should not appear in the greeting.  
+  Example: `formatGreeting("  Alice  ")` → `"Hello, Alice!"` (not `"Hello,   Alice  !"`).
 
 ---
 
